@@ -1,0 +1,21 @@
+[project]
+name = "margaret-agent"
+version = "0.1.0"
+description = "LiveKit voice worker for Margaret"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "margaret-core",
+]
+
+[project.scripts]
+margaret-agent = "margaret_agent.__main__:main"
+
+[build-system]
+requires = ["hatchling>=1.27.0"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["margaret_agent"]
+
+[tool.uv.sources]
+margaret-core = { workspace = true }

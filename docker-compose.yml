@@ -1,0 +1,100 @@
+name: margaret
+
+x-api-environment: &api-environment
+  APP_ENV: ${APP_ENV:-local}
+  LOG_LEVEL: ${LOG_LEVEL:-INFO}
+  DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-margaret}:${POSTGRES_PASSWORD:-margaret}@postgres:5432/${POSTGRES_DB:-margaret}
+  LIVEKIT_URL: ws://livekit:7880
+  LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
+  LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-secret}
+  LIVEKIT_AGENT_NAME: ${LIVEKIT_AGENT_NAME:-margaret}
+  OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+  OPENROUTER_BASE_URL: ${OPENROUTER_BASE_URL:-https://openrouter.ai/api/v1}
+  STT_MODEL: ${STT_MODEL:-openai/gpt-transcribe}
+  LLM_MODEL: ${LLM_MODEL:-deepseek/deepseek-v4.1-flash-1214}
+  TTS_MODEL: ${TTS_MODEL:-heygen/heygen-voice-1-turbo}
+  TTS_VOICE: ${TTS_VOICE:-nadine}
+  TTS_RESPONSE_FORMAT: ${TTS_RESPONSE_FORMAT:-pcm}
+  INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:-dev-internal-token-change-me}
+  API_BASE_URL: ${API_BASE_URL:-http://localhost:8000}
+  CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
+  TRAINER_NAME: ${TRAINER_NAME:-your course trainer}
+  TRAINER_CONTACT: ${TRAINER_CONTACT:-your course handbook}
+  SESSION_TTL_MINUTES: ${SESSION_TTL_MINUTES:-60}
+  MAX_TURN_CHARS: ${MAX_TURN_CHARS:-2000}
+  RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-margaret}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-margaret}
+      POSTGRES_DB: ${POSTGRES_DB:-margaret}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER:-margaret} -d ${POSTGRES_DB:-margaret}
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --dev --bind 0.0.0.0
+    ports:
+      - "7880:7880"
+      - "7881:7881"
+      - "7882:7882/udp"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - wget -qO- http://localhost:7880/ >/dev/null 2>&1 || exit 1
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    environment:
+      <<: *api-environment
+      API_BASE_URL: http://api:8000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      livekit:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=2)"
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    environment:
+      <<: *api-environment
+      LIVEKIT_URL: ws://livekit:7880
+      API_BASE_URL: http://api:8000
+    depends_on:
+      api:
+        condition: service_healthy
+      livekit:
+        condition: service_healthy
+
+volumes:
+  postgres-data:

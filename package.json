@@ -1,0 +1,14 @@
+{
+  "name": "margaret",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.11.2",
+  "scripts": {
+    "dev:web": "pnpm --filter @margaret/web dev",
+    "build:web": "pnpm --filter @margaret/web build",
+    "lint": "pnpm --filter @margaret/web lint",
+    "typecheck": "pnpm --filter @margaret/web typecheck",
+    "test:web": "pnpm --filter @margaret/web test",
+    "e2e": "pnpm --filter @margaret/web e2e"
+  }
+}
