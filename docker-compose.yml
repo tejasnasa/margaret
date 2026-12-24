@@ -5,6 +5,7 @@ x-api-environment: &api-environment
   LOG_LEVEL: ${LOG_LEVEL:-INFO}
   DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-margaret}:${POSTGRES_PASSWORD:-margaret}@postgres:5432/${POSTGRES_DB:-margaret}
   LIVEKIT_URL: ws://livekit:7880
+  LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-ws://localhost:7880}
   LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
   LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-secret}
   LIVEKIT_AGENT_NAME: ${LIVEKIT_AGENT_NAME:-margaret}
@@ -22,6 +23,7 @@ x-api-environment: &api-environment
   TRAINER_CONTACT: ${TRAINER_CONTACT:-your course handbook}
   SESSION_TTL_MINUTES: ${SESSION_TTL_MINUTES:-60}
   MAX_TURN_CHARS: ${MAX_TURN_CHARS:-2000}
+  MAX_REQUEST_BYTES: ${MAX_REQUEST_BYTES:-65536}
   RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-30}
 
 services:
@@ -32,7 +34,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-margaret}
       POSTGRES_DB: ${POSTGRES_DB:-margaret}
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:

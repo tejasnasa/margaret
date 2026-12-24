@@ -36,9 +36,10 @@ class Settings(BaseSettings):
     app_env: Literal["local", "test", "production"] = "local"
     log_level: Literal["DEBUG", "INFO", "WARNING", "ERROR"] = "INFO"
 
-    database_url: str = "postgresql+asyncpg://margaret:margaret@localhost:5432/margaret"
+    database_url: str = "postgresql+asyncpg://margaret:margaret@localhost:5433/margaret"
 
     livekit_url: str = "ws://localhost:7880"
+    livekit_public_url: str = ""
     livekit_api_key: str = DEV_LIVEKIT_KEY
     livekit_api_secret: str = DEV_LIVEKIT_SECRET
     livekit_agent_name: str = "margaret"
@@ -60,11 +61,14 @@ class Settings(BaseSettings):
 
     session_ttl_minutes: int = Field(default=60, ge=5, le=1440)
     max_turn_chars: int = Field(default=2000, ge=100, le=20000)
+    max_request_bytes: int = Field(default=65536, ge=1024, le=5_000_000)
     rate_limit_per_minute: int = Field(default=30, ge=1, le=1000)
 
-    @field_validator("livekit_url")
+    @field_validator("livekit_url", "livekit_public_url")
     @classmethod
     def _validate_livekit_url(cls, value: str) -> str:
+        if value == "":
+            return value
         parsed = urlparse(value)
         if parsed.scheme not in {"ws", "wss"} or not parsed.netloc:
             raise ValueError("must be a ws:// or wss:// URL with a host")
@@ -94,10 +98,7 @@ class Settings(BaseSettings):
             problems.append("OPENROUTER_API_KEY is required in production")
         if self.livekit_api_key == DEV_LIVEKIT_KEY or self.livekit_api_secret == DEV_LIVEKIT_SECRET:
             problems.append("development LIVEKIT credentials cannot be used in production")
-        if (
-            self.internal_api_token == DEV_INTERNAL_TOKEN
-            or len(self.internal_api_token) < 32
-        ):
+        if self.internal_api_token == DEV_INTERNAL_TOKEN or len(self.internal_api_token) < 32:
             problems.append("INTERNAL_API_TOKEN must be a random value of at least 32 characters")
         if problems:
             raise ValueError("; ".join(problems))
@@ -110,6 +111,11 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [origin.strip() for origin in self.cors_origins.split(",") if origin.strip()]
+
+    @property
+    def public_livekit_url(self) -> str:
+        """The URL browsers should use to join a room."""
+        return self.livekit_public_url or self.livekit_url
 
     @property
     def livekit_http_url(self) -> str:

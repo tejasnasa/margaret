@@ -19,6 +19,8 @@ COPY pyproject.toml uv.lock ./
 COPY packages/margaret_core/pyproject.toml packages/margaret_core/pyproject.toml
 COPY packages/margaret_core/src packages/margaret_core/src
 COPY services/api/pyproject.toml services/api/pyproject.toml
+COPY services/api/alembic.ini services/api/alembic.ini
+COPY services/api/migrations services/api/migrations
 COPY services/api/app services/api/app
 COPY agent/pyproject.toml agent/pyproject.toml
 COPY agent/margaret_agent agent/margaret_agent
@@ -29,4 +31,4 @@ USER margaret
 
 EXPOSE 8000
 
-CMD ["uv", "run", "--no-sync", "--package", "margaret-api", "uvicorn", "app.main:app", "--app-dir", "services/api", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uv run --no-sync --package margaret-api alembic -c services/api/alembic.ini upgrade head && exec uv run --no-sync --package margaret-api uvicorn app.main:app --app-dir services/api --host 0.0.0.0 --port 8000"]
