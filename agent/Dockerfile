@@ -6,6 +6,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
+    UV_FROZEN=1 \
+    UV_NO_SYNC=1 \
     PATH="/app/.venv/bin:$PATH"
 
 RUN groupadd --system margaret \
@@ -22,9 +24,12 @@ COPY services/api/pyproject.toml services/api/pyproject.toml
 COPY services/api/app services/api/app
 COPY agent/pyproject.toml agent/pyproject.toml
 COPY agent/margaret_agent agent/margaret_agent
+COPY agent/agent.py agent/agent.py
 
 RUN uv sync --frozen --no-dev --package margaret-agent
 
+WORKDIR /app/agent
+
 USER margaret
 
-CMD ["uv", "run", "--no-sync", "--package", "margaret-agent", "python", "-m", "margaret_agent", "--wait"]
+CMD ["uv", "run", "agent.py", "start"]

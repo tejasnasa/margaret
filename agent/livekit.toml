@@ -1,0 +1,6 @@
+# LiveKit Cloud deployment metadata. Populate these values with `lk agent config`.
+[project]
+subdomain = ""
+
+[agent]
+id = ""
