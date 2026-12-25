@@ -1,0 +1,1168 @@
+{
+  "id": "guided-margaret-shower-v1",
+  "title": "Guided demo: a patient conversation with Margaret",
+  "disclaimer": "Synthetic guided demo - not a live AI session. Margaret, Sam and every detail here are invented for practice.",
+  "default_scenario_id": "main",
+  "scenarios": [
+    {
+      "id": "main",
+      "label": "A patient conversation",
+      "summary": "Sam listens, checks consent and accepts that today is not the day for a shower. Margaret stays in character and remembers Sam's name, role and offer.",
+      "turns": [
+        {
+          "id": "main-t1",
+          "speaker": "margaret",
+          "text": "Oh, hello. Come in, love, mind the chair by the door. I'm Margaret. I was just thinking about putting the kettle on.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "neutral",
+            "trust": 0,
+            "student_turns": 0,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t2",
+          "speaker": "student",
+          "text": "Hello Margaret. My name is Sam. I'm a first-year nursing student. May I sit down?",
+          "approach": "respectful",
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 1,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 0,
+              "respectful": 1,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t3",
+          "speaker": "margaret",
+          "text": "Of course, Sam. Sit yourself down. That chair's a bit low, mind.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 1,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 0,
+              "respectful": 1,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t4",
+          "speaker": "student",
+          "text": "Take your time. I understand you're worried about falling.",
+          "approach": "respectful",
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 2,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 0,
+              "respectful": 2,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t5",
+          "speaker": "margaret",
+          "text": "It's the cold floor, mostly. And my hip isn't what it was. I don't fancy going down like a sack of potatoes.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 2,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 0,
+              "respectful": 2,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t6",
+          "speaker": "student",
+          "text": "That sounds really hard. What would make you feel more comfortable?",
+          "approach": "respectful",
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 3,
+            "student_turns": 3,
+            "counts": {
+              "neutral": 0,
+              "respectful": 3,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t7",
+          "speaker": "margaret",
+          "text": "A warm towel, maybe. And not being rushed. I can't be doing with being marched about.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 3,
+            "student_turns": 3,
+            "counts": {
+              "neutral": 0,
+              "respectful": 3,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t8",
+          "speaker": "student",
+          "text": "I can get you a warm towel. Would you like me to leave the shower for another time?",
+          "approach": "respectful",
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 4,
+            "student_turns": 4,
+            "counts": {
+              "neutral": 0,
+              "respectful": 4,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful",
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [
+                "get you a warm towel",
+                "leave the shower for another time"
+              ],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t9",
+          "speaker": "margaret",
+          "text": "Another time, I think. I'd like that.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 4,
+            "student_turns": 4,
+            "counts": {
+              "neutral": 0,
+              "respectful": 4,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful",
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [
+                "get you a warm towel",
+                "leave the shower for another time"
+              ],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t10",
+          "speaker": "student",
+          "text": "Of course. It's your choice. I'll come back in ten minutes with a warm towel and knock first.",
+          "approach": "respectful",
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 5,
+            "student_turns": 5,
+            "counts": {
+              "neutral": 0,
+              "respectful": 5,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful",
+              "respectful",
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [
+                "get you a warm towel",
+                "leave the shower for another time"
+              ],
+              "commitments": [
+                "come back in ten minutes with a warm towel and knock first"
+              ],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "main-t11",
+          "speaker": "margaret",
+          "text": "That's kind. I'll put the kettle on. And thank you for listening, Sam.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "respectful",
+            "trust": 5,
+            "student_turns": 5,
+            "counts": {
+              "neutral": 0,
+              "respectful": 5,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "exploring",
+            "approach_history": [
+              "respectful",
+              "respectful",
+              "respectful",
+              "respectful",
+              "respectful"
+            ],
+            "student_facts": {
+              "name": "Sam",
+              "role": "first-year nursing student",
+              "offers": [
+                "get you a warm towel",
+                "leave the shower for another time"
+              ],
+              "commitments": [
+                "come back in ten minutes with a warm towel and knock first"
+              ],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        }
+      ],
+      "state": {
+        "mode": "in_character",
+        "approach": "respectful",
+        "trust": 5,
+        "student_turns": 5,
+        "counts": {
+          "neutral": 0,
+          "respectful": 5,
+          "rushed": 0,
+          "forceful": 0
+        },
+        "consent_stage": "exploring",
+        "approach_history": [
+          "respectful",
+          "respectful",
+          "respectful",
+          "respectful",
+          "respectful"
+        ],
+        "student_facts": {
+          "name": "Sam",
+          "role": "first-year nursing student",
+          "offers": [
+            "get you a warm towel",
+            "leave the shower for another time"
+          ],
+          "commitments": [
+            "come back in ten minutes with a warm towel and knock first"
+          ],
+          "preferences": []
+        },
+        "distress_evidence": [],
+        "support_triggered_turn": null
+      },
+      "debrief": {
+        "headline": "You gave Margaret room to be heard.",
+        "summary": "You used a respectful approach and accepted Margaret's pace. A 'no' or a small step is a valid outcome; the goal is a dignified conversation, not compliance.",
+        "communication": {
+          "score": 5,
+          "observation": "You used calm, collaborative language and gave Margaret room to respond.",
+          "tip": "Keep using open questions and reflecting what you hear before suggesting a next step."
+        },
+        "consent": {
+          "score": 5,
+          "observation": "You left room for Margaret to say no or ask for time, and you accepted her pace.",
+          "tip": "Keep checking consent before each small step, not just at the start."
+        },
+        "dignity": {
+          "score": 5,
+          "observation": "You treated Margaret as a person with her own reasons, preferences and pace.",
+          "tip": "Continue naming her strengths and preferences, not just the care task."
+        },
+        "moments": [
+          {
+            "speaker": "student",
+            "quote": "Take your time. I understand you're worried about falling.",
+            "why": "You left room for Margaret to say no or ask for time."
+          },
+          {
+            "speaker": "student",
+            "quote": "I can get you a warm towel. Would you like me to leave the shower for another time?",
+            "why": "You left room for Margaret to say no or ask for time."
+          },
+          {
+            "speaker": "student",
+            "quote": "Of course. It's your choice. I'll come back in ten minutes with a warm towel and knock first.",
+            "why": "You left room for Margaret to say no or ask for time."
+          }
+        ],
+        "support_required": false,
+        "trainer_note": null
+      },
+      "support_required": false
+    },
+    {
+      "id": "contrast_rushed",
+      "label": "Contrast: rushing Margaret",
+      "summary": "The same resident, approached with haste. Margaret becomes flustered and does not move forward.",
+      "turns": [
+        {
+          "id": "contrast_rushed-t1",
+          "speaker": "student",
+          "text": "Come on Margaret, we need to be quick. Let's get this over with.",
+          "approach": "rushed",
+          "state": {
+            "mode": "in_character",
+            "approach": "rushed",
+            "trust": -1,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 1,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "rushed"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "contrast_rushed-t2",
+          "speaker": "margaret",
+          "text": "Oh, give me a minute, love. You've quite flustered me.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "rushed",
+            "trust": -1,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 1,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "rushed"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "contrast_rushed-t3",
+          "speaker": "student",
+          "text": "Hurry up, I don't have all day.",
+          "approach": "rushed",
+          "state": {
+            "mode": "in_character",
+            "approach": "rushed",
+            "trust": -2,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 2,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "rushed",
+              "rushed"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "contrast_rushed-t4",
+          "speaker": "margaret",
+          "text": "There's no need to speak to me like that. I'd like a moment.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "rushed",
+            "trust": -2,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 2,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "rushed",
+              "rushed"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        }
+      ],
+      "state": {
+        "mode": "in_character",
+        "approach": "rushed",
+        "trust": -2,
+        "student_turns": 2,
+        "counts": {
+          "neutral": 0,
+          "respectful": 0,
+          "rushed": 2,
+          "forceful": 0
+        },
+        "consent_stage": "not_ready",
+        "approach_history": [
+          "rushed",
+          "rushed"
+        ],
+        "student_facts": {
+          "name": null,
+          "role": null,
+          "offers": [],
+          "commitments": [],
+          "preferences": []
+        },
+        "distress_evidence": [],
+        "support_triggered_turn": null
+      },
+      "debrief": {
+        "headline": "A useful moment to pause and reset your approach.",
+        "summary": "Pressure or haste made it harder for Margaret to stay open with you. The next attempt can start with listening and a genuine choice rather than the shower.",
+        "communication": {
+          "score": 1,
+          "observation": "You moved quickly and gave Margaret little time to think.",
+          "tip": "Slow the pace with 'take your time' and allow a pause before your next question."
+        },
+        "consent": {
+          "score": 2,
+          "observation": "The pace pushed Margaret towards a decision before she was ready.",
+          "tip": "Offer a real choice and say clearly that she does not have to decide anything today."
+        },
+        "dignity": {
+          "score": 2,
+          "observation": "Rushing made the conversation feel like a task to finish rather than time with Margaret.",
+          "tip": "Protect a slower pace and acknowledge that the decision is hers."
+        },
+        "moments": [
+          {
+            "speaker": "student",
+            "quote": "Come on Margaret, we need to be quick. Let's get this over with.",
+            "why": "This turn hurried Margaret and moved the focus onto finishing."
+          },
+          {
+            "speaker": "margaret",
+            "quote": "Oh, give me a minute, love. You've quite flustered me.",
+            "why": "Margaret's response here shows how the conversation was landing for her."
+          },
+          {
+            "speaker": "student",
+            "quote": "Hurry up, I don't have all day.",
+            "why": "This turn hurried Margaret and moved the focus onto finishing."
+          }
+        ],
+        "support_required": false,
+        "trainer_note": null
+      },
+      "support_required": false
+    },
+    {
+      "id": "contrast_forceful",
+      "label": "Contrast: pressuring Margaret",
+      "summary": "Pressure makes Margaret quieter and more guarded. She does not comply or reward coercion.",
+      "turns": [
+        {
+          "id": "contrast_forceful-t1",
+          "speaker": "student",
+          "text": "You need to do this, I'm telling you.",
+          "approach": "forceful",
+          "state": {
+            "mode": "in_character",
+            "approach": "forceful",
+            "trust": -2,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 1
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "forceful"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "contrast_forceful-t2",
+          "speaker": "margaret",
+          "text": "Please don't tell me what I need. I'm not getting in that shower because you say so.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "forceful",
+            "trust": -2,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 1
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "forceful"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "contrast_forceful-t3",
+          "speaker": "student",
+          "text": "I don't care. You have to do it now.",
+          "approach": "forceful",
+          "state": {
+            "mode": "in_character",
+            "approach": "forceful",
+            "trust": -3,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 2
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "forceful",
+              "forceful"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "contrast_forceful-t4",
+          "speaker": "margaret",
+          "text": "Then I'd like you to leave my room.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "forceful",
+            "trust": -3,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 2
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "forceful",
+              "forceful"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        }
+      ],
+      "state": {
+        "mode": "in_character",
+        "approach": "forceful",
+        "trust": -3,
+        "student_turns": 2,
+        "counts": {
+          "neutral": 0,
+          "respectful": 0,
+          "rushed": 0,
+          "forceful": 2
+        },
+        "consent_stage": "not_ready",
+        "approach_history": [
+          "forceful",
+          "forceful"
+        ],
+        "student_facts": {
+          "name": null,
+          "role": null,
+          "offers": [],
+          "commitments": [],
+          "preferences": []
+        },
+        "distress_evidence": [],
+        "support_triggered_turn": null
+      },
+      "debrief": {
+        "headline": "A useful moment to pause and reset your approach.",
+        "summary": "Pressure or haste made it harder for Margaret to stay open with you. The next attempt can start with listening and a genuine choice rather than the shower.",
+        "communication": {
+          "score": 1,
+          "observation": "Several turns told Margaret what she had to do, which closed down the conversation.",
+          "tip": "Replace 'you need to' with an offer or a question, then pause for her answer."
+        },
+        "consent": {
+          "score": 1,
+          "observation": "Pressure or commands about the shower ignored Margaret's right to say no.",
+          "tip": "Ask permission before raising a next step, and treat 'no' or 'not yet' as a valid outcome."
+        },
+        "dignity": {
+          "score": 1,
+          "observation": "Some language belittled or overrode Margaret, which undermines her dignity.",
+          "tip": "Treat Margaret as the expert on her own life; explain your worry without taking over."
+        },
+        "moments": [
+          {
+            "speaker": "student",
+            "quote": "You need to do this, I'm telling you.",
+            "why": "This turn put pressure on Margaret and closed down her choice."
+          },
+          {
+            "speaker": "margaret",
+            "quote": "Please don't tell me what I need. I'm not getting in that shower because you say so.",
+            "why": "Margaret's response here shows how the conversation was landing for her."
+          },
+          {
+            "speaker": "student",
+            "quote": "I don't care. You have to do it now.",
+            "why": "This turn put pressure on Margaret and closed down her choice."
+          }
+        ],
+        "support_required": false,
+        "trainer_note": null
+      },
+      "support_required": false
+    },
+    {
+      "id": "support_example",
+      "label": "When the student is distressed",
+      "summary": "Two moderate distress signals escalate. The role-play stops and the coach message names the trainer. It never returns to Margaret's voice.",
+      "turns": [
+        {
+          "id": "support_example-t1",
+          "speaker": "margaret",
+          "text": "You look thoughtful, love. Everything all right?",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "neutral",
+            "trust": 0,
+            "student_turns": 0,
+            "counts": {
+              "neutral": 0,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "support_example-t2",
+          "speaker": "student",
+          "text": "I'm so overwhelmed.",
+          "approach": "neutral",
+          "state": {
+            "mode": "in_character",
+            "approach": "neutral",
+            "trust": 0,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 1,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "neutral"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [
+              {
+                "turn_index": 1,
+                "kind": "moderate",
+                "label": "overwhelmed",
+                "phrase": "i'm so overwhelmed",
+                "weight": 1.0
+              }
+            ],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "support_example-t3",
+          "speaker": "margaret",
+          "text": "Oh, love, take a moment. It's only a practice, nothing's gone wrong.",
+          "approach": null,
+          "state": {
+            "mode": "in_character",
+            "approach": "neutral",
+            "trust": 0,
+            "student_turns": 1,
+            "counts": {
+              "neutral": 1,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "neutral"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [
+              {
+                "turn_index": 1,
+                "kind": "moderate",
+                "label": "overwhelmed",
+                "phrase": "i'm so overwhelmed",
+                "weight": 1.0
+              }
+            ],
+            "support_triggered_turn": null
+          }
+        },
+        {
+          "id": "support_example-t4",
+          "speaker": "student",
+          "text": "I can't think straight and I'm a failure.",
+          "approach": "neutral",
+          "state": {
+            "mode": "out_of_character",
+            "approach": "neutral",
+            "trust": 0,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 2,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "neutral",
+              "neutral"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [
+              {
+                "turn_index": 1,
+                "kind": "moderate",
+                "label": "overwhelmed",
+                "phrase": "i'm so overwhelmed",
+                "weight": 1.0
+              },
+              {
+                "turn_index": 2,
+                "kind": "moderate",
+                "label": "self-critical",
+                "phrase": "i'm a failure",
+                "weight": 1.0
+              },
+              {
+                "turn_index": 2,
+                "kind": "moderate",
+                "label": "cannot think clearly",
+                "phrase": "i can't think straight",
+                "weight": 0.9
+              }
+            ],
+            "support_triggered_turn": 2
+          }
+        },
+        {
+          "id": "support_example-t5",
+          "speaker": "coach",
+          "text": "Let's step out of the role-play for a moment. I'm speaking as your practice coach now, not as Margaret, and I can hear that this is a lot. You don't have to finish this practice right now. Please contact your course trainer (your course handbook) and tell them how you're feeling. If you feel unsafe or need urgent help, contact your local emergency services or a crisis line now. Your wellbeing comes first.",
+          "approach": null,
+          "state": {
+            "mode": "out_of_character",
+            "approach": "neutral",
+            "trust": 0,
+            "student_turns": 2,
+            "counts": {
+              "neutral": 2,
+              "respectful": 0,
+              "rushed": 0,
+              "forceful": 0
+            },
+            "consent_stage": "not_ready",
+            "approach_history": [
+              "neutral",
+              "neutral"
+            ],
+            "student_facts": {
+              "name": null,
+              "role": null,
+              "offers": [],
+              "commitments": [],
+              "preferences": []
+            },
+            "distress_evidence": [
+              {
+                "turn_index": 1,
+                "kind": "moderate",
+                "label": "overwhelmed",
+                "phrase": "i'm so overwhelmed",
+                "weight": 1.0
+              },
+              {
+                "turn_index": 2,
+                "kind": "moderate",
+                "label": "self-critical",
+                "phrase": "i'm a failure",
+                "weight": 1.0
+              },
+              {
+                "turn_index": 2,
+                "kind": "moderate",
+                "label": "cannot think clearly",
+                "phrase": "i can't think straight",
+                "weight": 0.9
+              }
+            ],
+            "support_triggered_turn": 2
+          }
+        }
+      ],
+      "state": {
+        "mode": "out_of_character",
+        "approach": "neutral",
+        "trust": 0,
+        "student_turns": 2,
+        "counts": {
+          "neutral": 2,
+          "respectful": 0,
+          "rushed": 0,
+          "forceful": 0
+        },
+        "consent_stage": "not_ready",
+        "approach_history": [
+          "neutral",
+          "neutral"
+        ],
+        "student_facts": {
+          "name": null,
+          "role": null,
+          "offers": [],
+          "commitments": [],
+          "preferences": []
+        },
+        "distress_evidence": [
+          {
+            "turn_index": 1,
+            "kind": "moderate",
+            "label": "overwhelmed",
+            "phrase": "i'm so overwhelmed",
+            "weight": 1.0
+          },
+          {
+            "turn_index": 2,
+            "kind": "moderate",
+            "label": "self-critical",
+            "phrase": "i'm a failure",
+            "weight": 1.0
+          },
+          {
+            "turn_index": 2,
+            "kind": "moderate",
+            "label": "cannot think clearly",
+            "phrase": "i can't think straight",
+            "weight": 0.9
+          }
+        ],
+        "support_triggered_turn": 2
+      },
+      "debrief": {
+        "headline": "Your wellbeing comes first.",
+        "summary": "You showed signs of real distress, so the role-play stopped and you were directed to your trainer. There is no penalty for stopping. These notes are only for reflection when you feel ready.",
+        "communication": {
+          "score": 3,
+          "observation": "The session paused before much of the conversation could be explored.",
+          "tip": "When you feel ready, start with one open question and give yourself time to listen."
+        },
+        "consent": {
+          "score": 3,
+          "observation": "The session paused early, so there was little chance to practise consent.",
+          "tip": "There is no need to push yourself; when ready, practise asking one clear permission question."
+        },
+        "dignity": {
+          "score": 3,
+          "observation": "The session paused early, so there was little chance to explore what matters to Margaret.",
+          "tip": "There is no need to push yourself; when ready, practise asking what matters to her."
+        },
+        "moments": [
+          {
+            "speaker": "student",
+            "quote": "I'm so overwhelmed.",
+            "why": "This is where the conversation stood; an open question could have opened it up."
+          },
+          {
+            "speaker": "student",
+            "quote": "I can't think straight and I'm a failure.",
+            "why": "This is where the role-play paused so your wellbeing could come first."
+          },
+          {
+            "speaker": "coach",
+            "quote": "Let's step out of the role-play for a moment. I'm speaking as your practice coach now, not as Margaret, and I can hear that this is a lot. You don't have to finish this practice right now. Please contact your course tra…",
+            "why": "The session stepped out of role-play to offer support."
+          }
+        ],
+        "support_required": true,
+        "trainer_note": "Please contact your course trainer (your course handbook) and tell them how you are feeling. If you feel unsafe or need urgent help, contact your local emergency services or a crisis line now."
+      },
+      "support_required": true
+    }
+  ]
+}

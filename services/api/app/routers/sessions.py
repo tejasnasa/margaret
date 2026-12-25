@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 
-from fastapi import APIRouter, Body, Depends, HTTPException, Request, status
+from fastapi import APIRouter, Body, Depends, HTTPException, Query, Request, status
 from margaret_core.config import Settings
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -21,6 +21,8 @@ from app.schemas import (
     FeedbackResponse,
     FinishRequest,
     JoinResponse,
+    LiveKitTokenRequest,
+    LiveKitTokenResponse,
     SessionCreateRequest,
     SessionDetailResponse,
     TokenRequest,
@@ -94,6 +96,38 @@ async def issue_token(
     if session.status == "ended":
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="session has ended")
     return _join_response(session, settings)
+
+
+@router.post("/livekit/token", response_model=LiveKitTokenResponse)
+async def issue_livekit_token(
+    request: Request,
+    session_id: uuid.UUID = Query(...),
+    payload: LiveKitTokenRequest | None = Body(default=None),
+    db: AsyncSession = Depends(get_db),
+) -> LiveKitTokenResponse:
+    """Mint a join token in the standard shape expected by LiveKit TokenSource."""
+    check_rate_limit(request, "tokens")
+    settings: Settings = request.app.state.settings
+    session = await db.get(SessionRow, session_id)
+    if session is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=_NOT_FOUND)
+    if session.status == "ended":
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="session has ended")
+    if payload is not None and payload.room_name and payload.room_name != session.room_name:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="room name does not match session",
+        )
+    token, _ = mint_join_token(
+        settings,
+        room_name=session.room_name,
+        participant_identity=session.participant_identity,
+        session_id=session.id,
+    )
+    return LiveKitTokenResponse(
+        server_url=settings.public_livekit_url,
+        participant_token=token,
+    )
 
 
 @router.get("/sessions/{session_id}", response_model=SessionDetailResponse)

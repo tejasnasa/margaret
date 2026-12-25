@@ -20,6 +20,7 @@ htmlcov/
 test-results/
 playwright-report/
 blob-report/
+vitest-results.json
 
 # Local state and secrets
 .env

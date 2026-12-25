@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import uuid
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from margaret_core.models import (
     Approach,
@@ -21,6 +21,26 @@ class SessionCreateRequest(BaseModel):
 
 class TokenRequest(BaseModel):
     session_id: uuid.UUID
+
+
+class LiveKitTokenRequest(BaseModel):
+    """Subset of LiveKit's TokenSourceRequest accepted by the endpoint."""
+
+    model_config = ConfigDict(extra="ignore")
+
+    room_name: str | None = None
+    participant_name: str | None = None
+    participant_identity: str | None = None
+    participant_metadata: str | None = None
+    participant_attributes: dict[str, str] = Field(default_factory=dict)
+    room_config: dict[str, Any] | None = None
+
+
+class LiveKitTokenResponse(BaseModel):
+    """Response shape consumed by LiveKit's TokenSource.endpoint."""
+
+    server_url: str
+    participant_token: str
 
 
 class JoinResponse(BaseModel):

@@ -2,9 +2,9 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Margaret — practice a respectful conversation",
+  title: "Margaret — practise a respectful conversation",
   description:
-    "A voice role-play for care students: practise talking with Margaret about her reluctance to shower.",
+    "A local-first voice role-play for care students: practise pacing, consent and dignity with Margaret, a fictional 82-year-old resident who is reluctant to shower.",
 };
 
 export const viewport: Viewport = {
