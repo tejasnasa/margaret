@@ -13,7 +13,7 @@ Prerequisites: Python 3.12, [uv](https://docs.astral.sh/uv/) 0.11+, Node 24, pnp
 Copy-Item .env.example .env
 
 # 2. Install both stacks
-uv sync --locked
+uv sync --locked --all-packages
 pnpm install --frozen-lockfile
 
 # 3. Start Postgres (host port 5433) and the local LiveKit dev server
