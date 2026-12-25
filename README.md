@@ -97,7 +97,7 @@ Settings load from process environment, then `.env`, then `.env.local` (later fi
 | `OPENROUTER_API_KEY` | empty | Enables live STT/LLM/TTS and LLM debrief; empty keeps offline modes |
 | `OPENROUTER_BASE_URL` | `https://openrouter.ai/api/v1` | Provider base URL |
 | `STT_MODEL` / `LLM_MODEL` / `TTS_MODEL` | `openai/gpt-transcribe` / `deepseek/deepseek-v4.1-flash-1214` / `heygen/heygen-voice-1-turbo` | Fixed prototype providers |
-| `TTS_VOICE` / `TTS_RESPONSE_FORMAT` | `nadine` / `pcm` | Voice settings |
+| `TTS_VOICE` / `TTS_RESPONSE_FORMAT` / `TTS_SAMPLE_RATE` | `nadine` / `pcm` / `44100` | Voice settings; OpenRouter HeyGen PCM is 44.1 kHz mono |
 | `TRAINER_NAME` / `TRAINER_CONTACT` | `your course trainer` / `your course handbook` | Shown in support replies and debrief; change for your course |
 | `API_BASE_URL` | `http://localhost:8000` | Agent→API URL; compose uses `http://api:8000` |
 | `CORS_ORIGINS` | `http://localhost:3000` | Comma-separated allowlist |

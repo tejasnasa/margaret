@@ -19,6 +19,7 @@ def test_local_defaults_are_safe_and_match_the_selected_providers() -> None:
     assert settings.tts_model == "heygen/heygen-voice-1-turbo"
     assert settings.tts_voice == "nadine"
     assert settings.tts_response_format == "pcm"
+    assert settings.tts_sample_rate == 44100
     assert settings.has_openrouter_key is False
     assert settings.cors_origin_list == ["http://localhost:3000"]
 

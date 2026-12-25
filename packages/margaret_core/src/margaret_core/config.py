@@ -53,6 +53,7 @@ class Settings(BaseSettings):
     tts_model: str = "heygen/heygen-voice-1-turbo"
     tts_voice: str = "nadine"
     tts_response_format: Literal["pcm"] = "pcm"
+    tts_sample_rate: int = Field(default=44100, ge=8000, le=96000)
 
     api_base_url: str = "http://localhost:8000"
     internal_api_token: str = DEV_INTERNAL_TOKEN

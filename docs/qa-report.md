@@ -6,9 +6,9 @@
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Python suites (core, API against PostgreSQL, agent, cost/smoke/deployment scripts) | `uv run pytest -q` | **307 passed** |
+| Python suites (core, API against PostgreSQL, agent, cost/smoke/deployment scripts) | `uv run pytest -q` | **308 passed** |
 | Python lint | `uv run ruff check .` | **passed** |
-| Python type check | `uv run mypy packages/margaret_core/src services/api/app agent/margaret_agent scripts` | **passed** (34 source files) |
+| Python type check | `uv run mypy packages/margaret_core/src services/api/app agent/margaret_agent scripts` | **passed** (35 source files) |
 | Frontend unit/component tests | `pnpm --filter @margaret/web test` | **10 files, 63 tests passed** |
 | Frontend lint | `pnpm --filter @margaret/web lint` | **passed** |
 | Frontend type check | `pnpm --filter @margaret/web typecheck` | **passed** |
@@ -17,7 +17,7 @@
 | Compose validation | `docker compose config --quiet` | **passed** |
 | Cost model | `uv run python scripts/cost_model.py --format json` | **passed**; pricing date 2026-12-25, three providers plus infrastructure, snapshots asserted |
 | Secrets scan | static test in `scripts/tests/test_deployment_assets.py` | **passed**; no provider key patterns in tracked text files and `.env` ignored |
-| Live provider smoke | `uv run python scripts/live_smoke.py` with local `.env.local` | **passed** on 2026-12-25: STT transcribed the synthetic `main-t2.mp3` fixture (81 characters), LLM returned a non-empty reply, TTS returned 252,668 bytes of PCM for voice `nadine` (a repeat run returned 275,196 bytes); key never printed |
+| Live provider smoke | `uv run python scripts/live_smoke.py` with local `.env.local` | **passed** on 2026-12-25: STT transcribed the synthetic `main-t2.mp3` fixture (81 characters), LLM returned a non-empty reply, TTS returned 252,668 bytes of PCM for voice `nadine` (a repeat run returned 275,196 bytes); key never printed. The worker's `OpenRouterTTS` adapter separately synthesized a phrase through the LiveKit TTS path and returned a 44.1 kHz mono PCM frame (2.96 s) after the OpenRouter HeyGen SSE compatibility fix. |
 
 The browser suite was run against a fresh production build before this documentation pass. UI source was not changed afterwards. Per instruction, Playwright was not rerun for the documentation-only changes.
 
@@ -44,7 +44,7 @@ Browser checks stub `/api/demo` or API routes where needed; they make no paid ne
 | Item | Status |
 | --- | --- |
 | Guided demo and rubric-only debrief without credentials | Working; covered by Vitest and Playwright |
-| Live voice STT → LLM → TTS through OpenRouter with a real key | **Three-provider smoke passed** with the local key in `.env.local` (see table above). `.env.local` override precedence is unit-tested. Full browser mic→agent→speaker session not latency/quality measured. |
+| Live voice STT → LLM → TTS through OpenRouter with a real key | **Three-provider smoke passed** with the local key in `.env.local` (see table above). `.env.local` override precedence is unit-tested. A first live browser attempt exposed that OpenRouter's HeyGen route rejects the stock OpenAI TTS plugin's `stream_format=sse` request with a 404; `agent/margaret_agent/tts.py` now sends non-SSE speech requests, and the worker adapter returned 44.1 kHz PCM on a live test. Full browser mic→agent→speaker quality/latency has not been measured yet. |
 | Real microphone permission denied / browser live-room transport | Error UI states and recovery paths are tested with stubs; a full real-microphone WebRTC session was not measured in this environment, though all three live providers passed the smoke check. |
 | Docker images rebuilt from scratch in this pass | Not repeated; compose configuration validates, and the local Postgres/API/agent/LiveKit stack was exercised earlier for API integration tests. UI was served natively via Next.js. |
 | Deployment | Deliberately local-only; no hosted environment was created. See README limitations. |
@@ -56,6 +56,6 @@ Browser checks stub `/api/demo` or API routes where needed; they make no paid ne
 - Session APIs are unauthenticated; UUID knowledge is the only access barrier. Add authentication/session ownership, shared rate limiting and retention controls before any hosted pilot.
 - Rate limiting is in-memory and per-process, so it resets on restart and does not coordinate multiple API replicas.
 - Distress and approach detection are transparent heuristics; regional idioms, multilingual input and ambiguous mixed messages may be misclassified. Strong phrases short-circuit the LLM, while moderate signals require repetition/co-occurrence.
-- Live voice depends on provider latency, availability and browser microphone support; the three-provider smoke call passed, but no full real-time session latency or audio-quality measurement has been recorded.
+- Live voice depends on provider latency, availability and browser microphone support; the three-provider smoke call and the worker's TTS adapter path have passed, but no full real-time browser mic→agent→speaker latency or audio-quality measurement has been recorded.
 - Cost figures are planning assumptions, not invoices. TTS characters and STT audio seconds are the dominant variable costs; see `docs/cost-model.md`.
 - Trainer name and contact default to placeholders and must be configured for a real course.

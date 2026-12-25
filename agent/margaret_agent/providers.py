@@ -10,6 +10,8 @@ from typing import Any
 from livekit.plugins import openai
 from margaret_core.config import Settings
 
+from margaret_agent.tts import OpenRouterTTS
+
 
 @dataclass(frozen=True)
 class ProviderBundle:
@@ -62,10 +64,11 @@ def build_providers(settings: Settings) -> ProviderBundle:
         site_url=site_url,
         app_name="Margaret practice prototype",
     )
-    tts = openai.TTS(
+    tts = OpenRouterTTS(
         model=settings.tts_model,
         voice=settings.tts_voice,
         response_format=settings.tts_response_format,
+        sample_rate=settings.tts_sample_rate,
         base_url=base_url,
         api_key=api_key,
     )
