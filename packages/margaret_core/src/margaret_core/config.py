@@ -77,7 +77,13 @@ class Settings(BaseSettings):
     @field_validator("database_url")
     @classmethod
     def _validate_database_url(cls, value: str) -> str:
-        if not value.startswith(("postgresql+asyncpg://", "postgres://")):
+        # Managed PostgreSQL add-ons commonly hand out postgres:// or postgresql://.
+        # Normalise those to the asyncpg driver the API actually uses.
+        for prefix in ("postgres://", "postgresql://"):
+            if value.startswith(prefix):
+                value = "postgresql+asyncpg://" + value.removeprefix(prefix)
+                break
+        if not value.startswith("postgresql+asyncpg://"):
             raise ValueError("must be a PostgreSQL URL using the asyncpg driver")
         return value
 

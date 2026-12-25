@@ -65,6 +65,22 @@ def test_invalid_values_fail_with_readable_field_names(
     assert expected in message
 
 
+def test_managed_postgres_urls_are_normalised_to_asyncpg() -> None:
+    render_style = Settings(
+        _env_file=None,
+        database_url="postgres://margaret:secret@db.example/margaret?sslmode=require",
+    )
+    heroku_style = Settings(
+        _env_file=None,
+        database_url="postgresql://margaret:secret@db.example/margaret",
+    )
+
+    assert render_style.database_url == (
+        "postgresql+asyncpg://margaret:secret@db.example/margaret?sslmode=require"
+    )
+    assert heroku_style.database_url == "postgresql+asyncpg://margaret:secret@db.example/margaret"
+
+
 def test_missing_openrouter_key_is_reported_only_when_requested() -> None:
     settings = Settings(_env_file=None, openrouter_api_key="")
 

@@ -26,9 +26,11 @@ testpaths = [
   "packages/margaret_core/tests",
   "services/api/tests",
   "agent/tests",
+  "scripts/tests",
 ]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
+pythonpath = ["."]
 addopts = "-ra"
 
 [tool.ruff]
