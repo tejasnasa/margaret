@@ -6,7 +6,7 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 
 | Requirement | Evidence | Status |
 | --- | --- | --- |
-| Voice input and output | `agent/margaret_agent/providers.py` wires OpenRouter STT/LLM/TTS; `agent/margaret_agent/tts.py` handles OpenRouter's non-SSE HeyGen PCM route; `apps/web/components/live-session.tsx` joins LiveKit with mic controls; `services/api/app/livekit_tokens.py` mints scoped join tokens. Live three-provider smoke and the worker TTS adapter check passed with `.env.local`; full browser mic session not latency-tested. | Implemented; live provider smoke and TTS adapter check passed |
+| Voice input and output | `agent/margaret_agent/providers.py` wires OpenRouter STT/LLM/TTS; `agent/margaret_agent/tts.py` handles OpenRouter's non-SSE HeyGen PCM route; `apps/web/components/live-session.tsx` joins LiveKit with mic controls; `services/api/app/livekit_tokens.py` mints scoped join tokens. Live three-provider smoke, the worker TTS adapter check and a Chromium synthetic-microphone live turn passed with `.env.local`; physical microphone/Firefox latency and audio quality remain to be checked interactively. | Implemented; live pipeline verified with synthetic microphone audio |
 | Margaret stays in character and remembers earlier details | Persona + memory in `packages/margaret_core/src/margaret_core/persona.py`, state/facts in `state.py`; prompt injection and extraction tests under `packages/margaret_core/tests` and `agent/tests`. Guided demo shows memory updates in the practice lens (`apps/web/lib/demo-fallback.json`). | Verified by tests and guided demo |
 | Different response to patient vs rushed/forceful approach | `ApproachClassifier` and `build_turn_directive` in `packages/margaret_core`; `agent/tests` fake-LLM directive tests; guided demo “forceful contrast” scenario; Playwright guided-demo checks. | Verified by tests and guided demo |
 | Steps out of character for genuine student distress and directs to a trainer | `StudentDistressDetector`, `build_out_of_character_reply`, coach mode lock in core/agent; support flow and focus-trapped dialog in `apps/web/components/support-dialog.tsx` and `live-session.tsx`; support debrief scenario. | Verified by tests and guided demo |
@@ -21,7 +21,7 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 | FastAPI + PostgreSQL | `services/api/app`, SQLAlchemy async models, Alembic migration, API tests against PostgreSQL 17. | Passed |
 | LiveKit agent worker | `agent/agent.py`, `agent/margaret_agent`, Dockerfile, unit and runtime tests. | Passed |
 | Next.js + LiveKit Agents UI | Next.js 15 App Router, React 19, Tailwind 4, editable Agents UI components under `apps/web/components`. | Passed build/lint/typecheck/tests |
-| Local LiveKit dev server | `docker-compose.yml` local `livekit` service with `devkey`/`secret`. | Configured |
+| Local LiveKit dev server | `docker-compose.yml` local `livekit` service with `devkey`/`secret`; `--node-ip 127.0.0.1` advertises loopback ICE candidates for a browser on this machine and is asserted by the deployment-asset test. | Configured; ICE connection exercised in Chromium |
 | Safe secrets handling | `.env` ignored; `.env.example` empty `OPENROUTER_API_KEY`; secret scan test passes; smoke script never prints keys. | Passed |
 | Tests and quality gates | `docs/qa-report.md`: 308 Python tests, 63 Vitest tests, 34 Chromium checks, live three-provider smoke + TTS adapter check, ruff, mypy, ESLint, tsc, production build, `docker compose config`. | Passed |
 | Accessibility and responsive layout | Axe checks (zero serious/critical), keyboard guided demo, 360 px responsive test, desktop + Pixel 7 viewports. | Passed; manual screen-reader audit not done |
@@ -42,5 +42,5 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 
 | Item | Notes |
 | --- | --- |
-| Full browser live-session check | The three-provider smoke and worker TTS adapter checks passed with `.env.local`; retry the browser microphone→agent→speaker session after the HeyGen non-SSE TTS fix and check its latency/audio quality interactively. |
+| Interactive browser live-session check | The loopback ICE fix and earlier HeyGen non-SSE TTS fix are in place; a Chromium synthetic-microphone session completed the path through the live room. Open `http://localhost:3000` fresh with a real microphone and headphones, confirm Firefox audio and conversational latency, then close this row. |
 | Three-minute demo video | Not recorded in this pass; the user will handle the video later. Suggested assets: guided demo scenarios, contrasting forceful/rushed excerpt, support moment and debrief; `apps/web/e2e/visual.spec.ts-snapshots` contains reference stills. |

@@ -41,7 +41,7 @@ You can instead run the backend and worker in Docker: `docker compose up -d --bu
 1. Create an OpenRouter key at <https://openrouter.ai/keys> and add credits.
 2. Put `OPENROUTER_API_KEY=...` in your local `.env.local` (or `.env`). Both are ignored; `.env.local` overrides `.env`.
 3. Restart the API and agent worker (if using Docker, pass the key through your shell or a root `.env`).
-4. Open the welcome screen and choose **Begin voice session**. Microphone access requires `localhost` or HTTPS.
+4. Open `http://localhost:3000` on the machine running Docker and choose **Begin voice session**. The bundled LiveKit service advertises loopback (`127.0.0.1`) ICE candidates so this browser can reach the published media ports. Microphone access requires `localhost` or HTTPS.
 5. Optionally verify the three providers manually:
 
    ```powershell
@@ -133,7 +133,8 @@ Typical local planning estimate for a five-minute session: **about $0.032 all-in
 
 ## Troubleshooting
 
-- **Guided demo works but live session cannot connect:** check the agent log shows `margaret` registered against `ws://localhost:7880`, then check the API terminal for token errors. If the browser blocks microphone access, use `http://localhost:3000` rather than a LAN IP.
+- **Guided demo works but live session shows “We couldn't bring Margaret into the room”:** check the agent log shows `margaret` registered against `ws://localhost:7880` and the API log shows token requests succeeding. If both are healthy, the browser could not complete WebRTC media: the bundled compose advertises `127.0.0.1` ICE candidates so use `http://localhost:3000` on the same machine. If the stack was started from an older compose file, recreate LiveKit with `docker compose up -d --force-recreate livekit`. For a browser on another device, use a reachable LiveKit `--node-ip` and open the relevant firewall ports.
+- **Microphone access denied:** allow microphone permission for `localhost`; use `http://localhost:3000` rather than a LAN IP. If playback is blocked by autoplay policy, use the on-page audio control.
 - **Live session reports missing `OPENROUTER_API_KEY`:** add it to `.env.local` (or `.env`), restart API and agent, or continue with the guided demo.
 - **Port 5432 in use:** compose publishes Postgres on `5433` by default; keep `DATABASE_URL` and `POSTGRES_PORT` consistent if you override it.
 - **Port 3000 in use:** stop the previous Next server before running a production build or Playwright (`next build` and `next dev` must not share `.next` concurrently).
