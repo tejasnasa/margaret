@@ -27,7 +27,9 @@ class Settings(BaseSettings):
     """
 
     model_config = SettingsConfigDict(
-        env_file=".env",
+        # Load the shared example-derived .env first, then let an ignored
+        # .env.local override it with machine-specific values such as the key.
+        env_file=(".env", ".env.local"),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,

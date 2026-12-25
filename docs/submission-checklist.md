@@ -6,7 +6,7 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 
 | Requirement | Evidence | Status |
 | --- | --- | --- |
-| Voice input and output | `agent/margaret_agent/providers.py` wires OpenRouter STT/LLM/TTS; `apps/web/components/live-session.tsx` joins LiveKit with mic controls; `services/api/app/livekit_tokens.py` mints scoped join tokens. Live paid call pending a user-supplied key; opt-in check in `scripts/live_smoke.py`. | Implemented; live-key smoke pending |
+| Voice input and output | `agent/margaret_agent/providers.py` wires OpenRouter STT/LLM/TTS; `apps/web/components/live-session.tsx` joins LiveKit with mic controls; `services/api/app/livekit_tokens.py` mints scoped join tokens. Live three-provider smoke passed with `.env.local`; full browser mic session not latency-tested. | Implemented; live provider smoke passed |
 | Margaret stays in character and remembers earlier details | Persona + memory in `packages/margaret_core/src/margaret_core/persona.py`, state/facts in `state.py`; prompt injection and extraction tests under `packages/margaret_core/tests` and `agent/tests`. Guided demo shows memory updates in the practice lens (`apps/web/lib/demo-fallback.json`). | Verified by tests and guided demo |
 | Different response to patient vs rushed/forceful approach | `ApproachClassifier` and `build_turn_directive` in `packages/margaret_core`; `agent/tests` fake-LLM directive tests; guided demo “forceful contrast” scenario; Playwright guided-demo checks. | Verified by tests and guided demo |
 | Steps out of character for genuine student distress and directs to a trainer | `StudentDistressDetector`, `build_out_of_character_reply`, coach mode lock in core/agent; support flow and focus-trapped dialog in `apps/web/components/support-dialog.tsx` and `live-session.tsx`; support debrief scenario. | Verified by tests and guided demo |
@@ -23,7 +23,7 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 | Next.js + LiveKit Agents UI | Next.js 15 App Router, React 19, Tailwind 4, editable Agents UI components under `apps/web/components`. | Passed build/lint/typecheck/tests |
 | Local LiveKit dev server | `docker-compose.yml` local `livekit` service with `devkey`/`secret`. | Configured |
 | Safe secrets handling | `.env` ignored; `.env.example` empty `OPENROUTER_API_KEY`; secret scan test passes; smoke script never prints keys. | Passed |
-| Tests and quality gates | `docs/qa-report.md`: 306 Python tests, 63 Vitest tests, 34 Chromium checks, ruff, mypy, ESLint, tsc, production build, `docker compose config`. | Passed |
+| Tests and quality gates | `docs/qa-report.md`: 307 Python tests, 63 Vitest tests, 34 Chromium checks, live three-provider smoke, ruff, mypy, ESLint, tsc, production build, `docker compose config`. | Passed |
 | Accessibility and responsive layout | Axe checks (zero serious/critical), keyboard guided demo, 360 px responsive test, desktop + Pixel 7 viewports. | Passed; manual screen-reader audit not done |
 | Cost-per-session model | `scripts/cost_model.py`, `docs/cost-model.md`, snapshot tests; typical ≈ $0.032 all-in with provider-only $0.013–$0.030 range before hosting. | Passed |
 | Deployable path documented, not deployed | README architecture/limits and future production notes. No hosted environment or deployment files were produced by request. | Local prototype only |
@@ -38,9 +38,9 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 | QA results, browser matrix and known gaps | `docs/qa-report.md` | Complete |
 | Original plan | `plan.md` | Present |
 
-## Pending user items
+## Pending items
 
 | Item | Notes |
 | --- | --- |
-| Live OpenRouter smoke | Add `OPENROUTER_API_KEY` to local `.env` and run `uv run python scripts/live_smoke.py`. |
+| Full browser live-session check | The three-provider smoke check passed with `.env.local`; a real microphone→agent→speaker session and its latency/audio quality are still worth checking interactively. |
 | Three-minute demo video | Not recorded in this pass; the user will handle the video later. Suggested assets: guided demo scenarios, contrasting forceful/rushed excerpt, support moment and debrief; `apps/web/e2e/visual.spec.ts-snapshots` contains reference stills. |

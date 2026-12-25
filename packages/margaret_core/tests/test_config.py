@@ -65,6 +65,25 @@ def test_invalid_values_fail_with_readable_field_names(
     assert expected in message
 
 
+def test_env_local_overrides_dotenv(
+    tmp_path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("TRAINER_NAME", raising=False)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / ".env").write_text(
+        "OPENROUTER_API_KEY=from-env\nTRAINER_NAME=From Env\n", encoding="utf-8"
+    )
+    (tmp_path / ".env.local").write_text(
+        "OPENROUTER_API_KEY=from-local\n", encoding="utf-8"
+    )
+
+    settings = Settings()
+
+    assert settings.openrouter_api_key == "from-local"
+    assert settings.trainer_name == "From Env"
+
+
 def test_managed_postgres_urls_are_normalised_to_asyncpg() -> None:
     render_style = Settings(
         _env_file=None,

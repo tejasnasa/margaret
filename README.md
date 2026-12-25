@@ -11,6 +11,7 @@ Prerequisites: Python 3.12, [uv](https://docs.astral.sh/uv/) 0.11+, Node 24, pnp
 ```powershell
 # 1. Local configuration (safe defaults; no key needed for guided demo)
 Copy-Item .env.example .env
+# Optional: put machine-specific overrides such as your key in .env.local
 
 # 2. Install both stacks
 uv sync --locked --all-packages
@@ -38,8 +39,8 @@ You can instead run the backend and worker in Docker: `docker compose up -d --bu
 ### Enabling live voice (optional)
 
 1. Create an OpenRouter key at <https://openrouter.ai/keys> and add credits.
-2. Put `OPENROUTER_API_KEY=...` in your local `.env` (never commit it; `.env` is ignored).
-3. Restart the API and agent worker (if using Docker: `docker compose up -d --build api agent`).
+2. Put `OPENROUTER_API_KEY=...` in your local `.env.local` (or `.env`). Both are ignored; `.env.local` overrides `.env`.
+3. Restart the API and agent worker (if using Docker, pass the key through your shell or a root `.env`).
 4. Open the welcome screen and choose **Begin voice session**. Microphone access requires `localhost` or HTTPS.
 5. Optionally verify the three providers manually:
 
@@ -47,7 +48,7 @@ You can instead run the backend and worker in Docker: `docker compose up -d --bu
    uv run python scripts/live_smoke.py
    ```
 
-   Without a key the script exits with status `2`, prints a pending message and makes **no network request**. With a key it sends one short synthetic clip to STT (`openai/gpt-transcribe`), one tiny chat request to the LLM (`deepseek/deepseek-v4.1-flash-1214`) and one short phrase to TTS (`heygen/heygen-voice-1-turbo`, voice `nadine`, PCM); it prints only lengths and model IDs, never the key. In the original build environment no key was available, so this paid path is **pending credentials** rather than confirmed against the live providers.
+   Without a key the script exits with status `2`, prints a pending message and makes **no network request**. With a key it sends one short synthetic clip to STT (`openai/gpt-transcribe`), one tiny chat request to the LLM (`deepseek/deepseek-v4.1-flash-1214`) and one short phrase to TTS (`heygen/heygen-voice-1-turbo`, voice `nadine`, PCM); it prints only lengths and model IDs, never the key. This smoke check passed with a local key on 2026-12-25 for all three providers. Interactive browser microphone latency and audio quality have not been measured.
 
 ## What is in the box
 
@@ -80,7 +81,7 @@ You can instead run the backend and worker in Docker: `docker compose up -d --bu
 
 ## Configuration reference
 
-Settings load from process environment then `.env`. `APP_ENV=production` refuses development LiveKit credentials and a missing OpenRouter key, but no production deployment is configured here.
+Settings load from process environment, then `.env`, then `.env.local` (later files override earlier ones). `APP_ENV=production` refuses development LiveKit credentials and a missing OpenRouter key, but no production deployment is configured here.
 
 | Variable | Default | Notes |
 | --- | --- | --- |
@@ -133,7 +134,7 @@ Typical local planning estimate for a five-minute session: **about $0.032 all-in
 ## Troubleshooting
 
 - **Guided demo works but live session cannot connect:** check the agent log shows `margaret` registered against `ws://localhost:7880`, then check the API terminal for token errors. If the browser blocks microphone access, use `http://localhost:3000` rather than a LAN IP.
-- **Live session reports missing `OPENROUTER_API_KEY`:** expected without a key. Add it to `.env`, restart API and agent, or continue with the guided demo.
+- **Live session reports missing `OPENROUTER_API_KEY`:** add it to `.env.local` (or `.env`), restart API and agent, or continue with the guided demo.
 - **Port 5432 in use:** compose publishes Postgres on `5433` by default; keep `DATABASE_URL` and `POSTGRES_PORT` consistent if you override it.
 - **Port 3000 in use:** stop the previous Next server before running a production build or Playwright (`next build` and `next dev` must not share `.next` concurrently).
 - **Postgres connection errors after changing credentials:** `docker compose down -v` removes the local volume so the next start re-initialises the database.

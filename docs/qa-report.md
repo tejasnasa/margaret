@@ -6,7 +6,7 @@
 
 | Check | Command | Result |
 | --- | --- | --- |
-| Python suites (core, API against PostgreSQL, agent, cost/smoke/deployment scripts) | `uv run pytest -q` | **306 passed** |
+| Python suites (core, API against PostgreSQL, agent, cost/smoke/deployment scripts) | `uv run pytest -q` | **307 passed** |
 | Python lint | `uv run ruff check .` | **passed** |
 | Python type check | `uv run mypy packages/margaret_core/src services/api/app agent/margaret_agent scripts` | **passed** (34 source files) |
 | Frontend unit/component tests | `pnpm --filter @margaret/web test` | **10 files, 63 tests passed** |
@@ -17,7 +17,7 @@
 | Compose validation | `docker compose config --quiet` | **passed** |
 | Cost model | `uv run python scripts/cost_model.py --format json` | **passed**; pricing date 2026-12-25, three providers plus infrastructure, snapshots asserted |
 | Secrets scan | static test in `scripts/tests/test_deployment_assets.py` | **passed**; no provider key patterns in tracked text files and `.env` ignored |
-| Live provider smoke | `uv run python scripts/live_smoke.py` | **pending credentials** (no `OPENROUTER_API_KEY` supplied; exits 2 without network; request shapes mocked in tests) |
+| Live provider smoke | `uv run python scripts/live_smoke.py` with local `.env.local` | **passed** on 2026-12-25: STT transcribed the synthetic `main-t2.mp3` fixture (81 characters), LLM returned a non-empty reply, TTS returned 252,668 bytes of PCM for voice `nadine` (a repeat run returned 275,196 bytes); key never printed |
 
 The browser suite was run against a fresh production build before this documentation pass. UI source was not changed afterwards. Per instruction, Playwright was not rerun for the documentation-only changes.
 
@@ -44,8 +44,8 @@ Browser checks stub `/api/demo` or API routes where needed; they make no paid ne
 | Item | Status |
 | --- | --- |
 | Guided demo and rubric-only debrief without credentials | Working; covered by Vitest and Playwright |
-| Live voice STT → LLM → TTS through OpenRouter with a real key | **Pending user credentials.** Provider wiring and request formats are unit-tested; `scripts/live_smoke.py` is ready to run with a key. |
-| Real microphone permission denied / browser live-room transport | Error UI states and recovery paths are tested with stubs; a real paid live call was not made in this environment. |
+| Live voice STT → LLM → TTS through OpenRouter with a real key | **Three-provider smoke passed** with the local key in `.env.local` (see table above). `.env.local` override precedence is unit-tested. Full browser mic→agent→speaker session not latency/quality measured. |
+| Real microphone permission denied / browser live-room transport | Error UI states and recovery paths are tested with stubs; a full real-microphone WebRTC session was not measured in this environment, though all three live providers passed the smoke check. |
 | Docker images rebuilt from scratch in this pass | Not repeated; compose configuration validates, and the local Postgres/API/agent/LiveKit stack was exercised earlier for API integration tests. UI was served natively via Next.js. |
 | Deployment | Deliberately local-only; no hosted environment was created. See README limitations. |
 | Three-minute demo video | Not produced in this pass; the user plans to handle it later. |
@@ -56,6 +56,6 @@ Browser checks stub `/api/demo` or API routes where needed; they make no paid ne
 - Session APIs are unauthenticated; UUID knowledge is the only access barrier. Add authentication/session ownership, shared rate limiting and retention controls before any hosted pilot.
 - Rate limiting is in-memory and per-process, so it resets on restart and does not coordinate multiple API replicas.
 - Distress and approach detection are transparent heuristics; regional idioms, multilingual input and ambiguous mixed messages may be misclassified. Strong phrases short-circuit the LLM, while moderate signals require repetition/co-occurrence.
-- Live voice depends on provider latency, availability and browser microphone support; no paid end-to-end latency or audio-quality measurement has been recorded.
+- Live voice depends on provider latency, availability and browser microphone support; the three-provider smoke call passed, but no full real-time session latency or audio-quality measurement has been recorded.
 - Cost figures are planning assumptions, not invoices. TTS characters and STT audio seconds are the dominant variable costs; see `docs/cost-model.md`.
 - Trainer name and contact default to placeholders and must be configured for a real course.

@@ -2,7 +2,7 @@
 
 This is the only script that contacts paid providers. It is never imported by
 the API, worker or tests. Run it manually after setting ``OPENROUTER_API_KEY``
-in your local ``.env``:
+in your local ``.env.local`` or ``.env``:
 
     uv run python scripts/live_smoke.py
 
