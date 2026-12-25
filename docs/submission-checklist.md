@@ -21,7 +21,7 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 | FastAPI + PostgreSQL | `services/api/app`, SQLAlchemy async models, Alembic migration, API tests against PostgreSQL 17. | Passed |
 | LiveKit agent worker | `agent/agent.py`, `agent/margaret_agent`, Dockerfile, unit and runtime tests. | Passed |
 | Next.js + LiveKit Agents UI | Next.js 15 App Router, React 19, Tailwind 4, editable Agents UI components under `apps/web/components`. | Passed build/lint/typecheck/tests |
-| Local LiveKit dev server | `docker-compose.yml` local `livekit` service with `devkey`/`secret`; `--node-ip 127.0.0.1` advertises loopback ICE candidates for a browser on this machine and is asserted by the deployment-asset test. | Configured; ICE connection exercised in Chromium |
+| Local LiveKit dev server | `docker-compose.yml` local `livekit` service with `devkey`/`secret`; `--node-ip ${LIVEKIT_NODE_IP:-127.0.0.1}` advertises a reachable host IP for browser ICE candidates and is asserted by the deployment-asset test. | Configured; ICE connection exercised in Chromium and Firefox |
 | Safe secrets handling | `.env` ignored; `.env.example` empty `OPENROUTER_API_KEY`; secret scan test passes; smoke script never prints keys. | Passed |
 | Tests and quality gates | `docs/qa-report.md`: 308 Python tests, 63 Vitest tests, 34 Chromium checks, live three-provider smoke + TTS adapter check, ruff, mypy, ESLint, tsc, production build, `docker compose config`. | Passed |
 | Accessibility and responsive layout | Axe checks (zero serious/critical), keyboard guided demo, 360 px responsive test, desktop + Pixel 7 viewports. | Passed; manual screen-reader audit not done |
@@ -42,5 +42,5 @@ Status as of 2026-12-25. Every item below is mapped to evidence in the repositor
 
 | Item | Notes |
 | --- | --- |
-| Interactive browser live-session check | The loopback ICE fix and earlier HeyGen non-SSE TTS fix are in place; a Chromium synthetic-microphone session completed the path through the live room. Open `http://localhost:3000` fresh with a real microphone and headphones, confirm Firefox audio and conversational latency, then close this row. |
-| Three-minute demo video | Not recorded in this pass; the user will handle the video later. Suggested assets: guided demo scenarios, contrasting forceful/rushed excerpt, support moment and debrief; `apps/web/e2e/visual.spec.ts-snapshots` contains reference stills. |
+| Interactive browser live-session check | The LAN-IP ICE fix and earlier HeyGen non-SSE TTS fix are in place; Chromium and Firefox 162 synthetic-microphone sessions connected through the live room. Open `http://localhost:3000` fresh with a real microphone and headphones, confirm conversational latency and audio quality, then close this row. |
+| Three-minute demo video | Not recorded in this pass; the user will handle the video later. Recording script: `docs/demo-video-script.md`. Suggested assets: guided demo scenarios, contrasting forceful/rushed excerpt, support moment and debrief; `apps/web/e2e/visual.spec.ts-snapshots` contains reference stills. |

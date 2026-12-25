@@ -41,7 +41,7 @@ You can instead run the backend and worker in Docker: `docker compose up -d --bu
 1. Create an OpenRouter key at <https://openrouter.ai/keys> and add credits.
 2. Put `OPENROUTER_API_KEY=...` in your local `.env.local` (or `.env`). Both are ignored; `.env.local` overrides `.env`.
 3. Restart the API and agent worker (if using Docker, pass the key through your shell or a root `.env`).
-4. Open `http://localhost:3000` on the machine running Docker and choose **Begin voice session**. The bundled LiveKit service advertises loopback (`127.0.0.1`) ICE candidates so this browser can reach the published media ports. Microphone access requires `localhost` or HTTPS.
+4. Open `http://localhost:3000` on the machine running Docker and choose **Begin voice session**. The bundled LiveKit service advertises the host IP from `LIVEKIT_NODE_IP` (default `127.0.0.1`) so the browser can reach the published media ports. Set `LIVEKIT_NODE_IP` in `.env` to the machine's LAN IPv4 (for example `192.168.1.10`) when using Firefox or another device. Microphone access requires `localhost` or HTTPS.
 5. Optionally verify the three providers manually:
 
    ```powershell
@@ -91,6 +91,7 @@ Settings load from process environment, then `.env`, then `.env.local` (later fi
 | `POSTGRES_PORT` | `5433` | Host port only; avoids colliding with a local 5432 server |
 | `LIVEKIT_URL` | `ws://localhost:7880` | Worker/API server URL |
 | `LIVEKIT_PUBLIC_URL` | falls back to `LIVEKIT_URL` | Browser `wss://` URL when different |
+| `LIVEKIT_NODE_IP` | `127.0.0.1` | Host IPv4 advertised by the local LiveKit dev server for browser media; use the machine's LAN IP for Firefox or other devices |
 | `LIVEKIT_API_KEY` / `LIVEKIT_API_SECRET` | `devkey` / `secret` | Local dev server credentials only |
 | `LIVEKIT_AGENT_NAME` | `margaret` | Explicit worker dispatch name |
 | `INTERNAL_API_TOKEN` | `dev-internal-token-change-me` | Shared `X-Internal-Token` for agent→API calls |
@@ -133,7 +134,7 @@ Typical local planning estimate for a five-minute session: **about $0.032 all-in
 
 ## Troubleshooting
 
-- **Guided demo works but live session shows “We couldn't bring Margaret into the room”:** check the agent log shows `margaret` registered against `ws://localhost:7880` and the API log shows token requests succeeding. If both are healthy, the browser could not complete WebRTC media: the bundled compose advertises `127.0.0.1` ICE candidates so use `http://localhost:3000` on the same machine. If the stack was started from an older compose file, recreate LiveKit with `docker compose up -d --force-recreate livekit`. For a browser on another device, use a reachable LiveKit `--node-ip` and open the relevant firewall ports.
+- **Guided demo works but live session shows “We couldn't bring Margaret into the room”:** check the agent log shows `margaret` registered against `ws://localhost:7880` and the API log shows token requests succeeding. If both are healthy, the browser could not complete WebRTC media: check `docker compose logs livekit` for `removing participant without connection` and set `LIVEKIT_NODE_IP` in `.env` to the machine's LAN IPv4 (for example `192.168.1.10`), then recreate LiveKit with `docker compose up -d --force-recreate livekit`. Firefox rejects the default `127.0.0.1` ICE candidate; a LAN IP works for browsers on this machine and other devices once the media ports are reachable.
 - **Microphone access denied:** allow microphone permission for `localhost`; use `http://localhost:3000` rather than a LAN IP. If playback is blocked by autoplay policy, use the on-page audio control.
 - **Live session reports missing `OPENROUTER_API_KEY`:** add it to `.env.local` (or `.env`), restart API and agent, or continue with the guided demo.
 - **Port 5432 in use:** compose publishes Postgres on `5433` by default; keep `DATABASE_URL` and `POSTGRES_PORT` consistent if you override it.

@@ -68,7 +68,7 @@ def test_local_compose_has_services_and_health_checks() -> None:
     assert "OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}" in compose
     assert "condition: service_healthy" in compose
     assert "${POSTGRES_PORT:-5433}:5432" in compose
-    assert "command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1" in compose
+    assert "command: --dev --bind 0.0.0.0 --node-ip ${LIVEKIT_NODE_IP:-127.0.0.1}" in compose
 
 
 def test_agent_livekit_toml_uses_empty_placeholders() -> None:

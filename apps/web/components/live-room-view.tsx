@@ -362,7 +362,7 @@ export function LiveRoomView({
                 </div>
               </div>
 
-              <div className="relative h-[330px] shrink-0 sm:h-[380px] lg:h-auto lg:min-h-0 lg:flex-1">
+              <div className="relative h-[330px] shrink-0 sm:h-[380px] lg:h-[460px]">
                 {messages.length === 0 ? (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-2xl border border-dashed border-forest/15 bg-paper-light/40 px-6 text-center">
                     <span className="flex h-11 w-11 items-center justify-center rounded-full border border-forest/20 bg-forest/[0.06] font-display text-xl italic text-forest">

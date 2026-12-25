@@ -47,8 +47,10 @@ services:
 
   livekit:
     image: livekit/livekit-server:latest
-    # Loopback ICE candidates let a browser on this machine use the published media ports.
-    command: --dev --bind 0.0.0.0 --node-ip 127.0.0.1
+    # Advertise the host's LAN IP so local browsers can reach the published media
+    # ports. Set LIVEKIT_NODE_IP in .env to the host's LAN IPv4; 127.0.0.1 works
+    # for Chromium but Firefox rejects loopback remote ICE candidates.
+    command: --dev --bind 0.0.0.0 --node-ip ${LIVEKIT_NODE_IP:-127.0.0.1}
     ports:
       - "7880:7880"
       - "7881:7881"
